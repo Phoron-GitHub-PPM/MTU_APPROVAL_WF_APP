@@ -1,0 +1,25 @@
+<mvc:View controllerName="yppmapprovalwf.controller.App"
+	displayBlock="true"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc">
+	<App id="app">
+		<l:Splitter>
+			<Page showFooter="false"
+				showHeader="true" showNavButton="{appView>/ApprovalManager}" navButtonPress=".onNavBack">
+				<mvc:XMLView viewName="yppmapprovalwf.view.DPList"/>
+				<layoutData>
+					<l:SplitterLayoutData size="{appView>/masterSplitSize}"/>
+				</layoutData>
+			</Page>
+			<Page showFooter="false"
+				showHeader="false">
+				<mvc:XMLView viewName="yppmapprovalwf.view.Dossier"/>
+				<layoutData>
+					<l:SplitterLayoutData size="{appView>/detailSplitSize}"/>
+				</layoutData>
+			</Page>
+		</l:Splitter>
+	</App>
+</mvc:View>

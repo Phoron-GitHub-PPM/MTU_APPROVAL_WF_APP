@@ -1,0 +1,26 @@
+<mvc:View controllerName="yppmapprovalwf.controller.List" xmlns="sap.m" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc"
+	height="100%">
+	<semantic:SemanticPage id="masterPage" headerPinnable="false" headerExpanded="true" preserveHeaderStateOnScroll="false" toggleHeaderOnTitleClick="false" showFooter="false" >
+	<semantic:titleHeading>
+			<Title id="masterPageTitle" text="{Listview>/title}" level="H2"/>
+		</semantic:titleHeading>
+		<semantic:content>
+			<List id="list" width="auto" class="sapFDynamicPageAlignContent"
+				items="{ path: 'DPListModel>/DPList', groupHeaderFactory: '.createGroupHeader' }"
+				busyIndicatorDelay="{Listview>/delay}" noDataText="{Listview>/noDataText}" busy="{localModel>/busy}"
+				mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}" growing="true" growingScrollToLoad="true"
+				updateFinished=".onUpdateFinished" selectionChange=".onSelectionChange">
+				<items>
+					<ObjectListItem type="Navigation" press=".onSelectionChange" title="{DPListModel>DecisionId}">
+						<attributes>
+							<ObjectAttribute text="{DPListModel>DpName}"/>
+						</attributes>
+						<firstStatus>
+							<ObjectStatus text="{DPListModel>DpStatusName}" state="{DPListModel>DpStatus}"/>
+						</firstStatus>
+					</ObjectListItem>
+				</items>
+			</List>
+		</semantic:content>
+	</semantic:SemanticPage>
+</mvc:View>

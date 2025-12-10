@@ -1,0 +1,28 @@
+/* Enter your custom styles here */
+.sapMListTblCell.cellBorderRight {
+	border-right: 1px solid lightgray;
+}
+
+.sapMListTblCell.cellBorderLeft {
+	border-left: 1px solid lightgray;
+}
+.smallIcon .sapMFeedListItemImage {
+    margin-top: -0.5rem;  /* fein justieren */
+  }
+  
+  .smallIcon .sapMFeedListItemText {
+    margin-top: -0rem;  /* ggf. optisch angleichen */
+  }
+
+  /* Erzwingt Textumbruch in FeedListItem */
+.wrapFeed .sapMFeedListItemText,
+.wrapFeed .sapMFeedListItemSender {
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+.rowSeparator {
+  border-top: 3px solid black;
+}
+.sapMListTblRow[data-vc="true"]>td{
+  border-top: 2px solid lightgray;
+}

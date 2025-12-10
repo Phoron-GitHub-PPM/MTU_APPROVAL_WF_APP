@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: yppmapprovalwf
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: sap-ifs
+          url: http://ifs:443
+        app:
+          name: YPPM_APPROVALWF
+          description: 'PPM: Approval Workflow APP'
+          package: YPPM_FIORI
+          transport: IFSK903056
+        exclude:
+          - /test/
+

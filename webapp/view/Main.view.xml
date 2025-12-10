@@ -1,0 +1,131 @@
+
+<mvc:View controllerName="yppmapprovalwf.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:c="sap.suite.ui.commons"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants">
+    <f:DynamicPage id="_IDGenDynamicPage1" headerExpanded="true" showFooter="true">
+        <f:title>
+            <f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+                <f:heading>
+                    <svm:SmartVariantManagement id="svm" showExecuteOnSelection="true" showShare="true"/>
+                </f:heading>
+               <!-- <f:actions>
+                    <Button id="Template" text="Template" press="onTemplatepress"></Button>
+                </f:actions>-->
+                <f:expandedContent>
+                    <Label id="expandedLabel" />
+                </f:expandedContent>
+                <f:snappedContent>
+                    <Label id="snappedLabel" />
+                </f:snappedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="_IDGenDynamicPageHeader1">
+                <f:content>
+                    <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search="onStart" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad" showGoOnFB="false">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem1" name="Name" label="{i18n>FilterName}" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiInput id="NameMultiInput" showValueHelp="false" valueHelpRequest="onValueHelp" showSuggestion="true" tokenUpdate="onTokenChange" liveChange="onLiveSearch"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem2" name="ExtId" label="{i18n>FilterExtId}" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiInput id="idMultiInput" showValueHelp="false" valueHelpRequest="onValueHelp" showSuggestion="true" tokenUpdate="onTokenChange" liveChange="onLiveSearch"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                              <fb:FilterGroupItem id="_IDGenFilterGroupItemRegion" name="Region" label="{i18n>TableRegionTitle}" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiComboBox id="RegionMultiInput" selectionChange="onTokenChange" items="{ path: '/ValueHelpSet', filters : [{ path : 'FieldName', operator : 'EQ', value1 : 'YPSB_CEC_REGION_CLUSTER'}]}">
+                                        <core:Item id="_IDGenItem"  key="{VhKey}" text="{VhName}"/>
+                                	 </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="_IDGenFilterGroupItem3" name="Project" label="{i18n>FilterProjectLeader}" groupName="Group1" visibleInFilterBar="false">
+                                <fb:control>
+                                    <MultiInput id="ProjectLeaderMultiInput" showValueHelp="true" valueHelpRequest="_onValueHelpBP" showSuggestion="true" tokenUpdate="onTokenChange"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                    <Toolbar id="_IDGenToolbar" design="Transparent" style="Standard">
+                        <Title id="tableHeader" text="{masterView>/title}" level="H6"/>
+                    </Toolbar>
+ 
+                </f:content>
+ 
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="table" busyIndicatorDelay="{masterView>/delay}" busy="{masterView>/busy}" growingScrollToLoad="true" noDataText="{masterView>/noDataText}" updateFinished=".onUpdateFinished" width="auto" items="{ path: 'ItemListModel>/ItemList' }">
+                <headerToolbar>
+                    <OverflowToolbar id="_IDGenOverflowToolbar1" width="100%">
+                        <Button id="SortButton" tooltip="{i18n>Sort}" icon="sap-icon://sort" press="handleSortButtonPressed" type="Emphasized"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="ItemName">
+                        <Text id="ItemNameTitle" text="{i18n>TableItemNameTitle}"/>
+                    </Column>
+                    <Column id="ItemId" demandPopin="true" hAlign="Begin" width="10%">
+                        <Text id="_IDGenText3" text="{i18n>TableItemIdTitle}"/>
+                    </Column>
+                    <Column id="Category" hAlign="Begin" width="10%">
+                        <Text id="_IDCategory" text="{i18n>TableCategoryTitle}"/>
+                    </Column>
+                    <Column id="DPStatusFlow" hAlign="Begin">
+                        <Text id="_IDGenTextFlow" text="{i18n>TableDPStatus}"/>
+                    </Column>
+                    <Column id="TriggerWF" hAlign="Begin" width="7%">
+                        <Text id="_IDTriggerFlow" text="{i18n>TriggerFlow}"/>
+                    </Column>
+                    <Column id="TriggerManuelWF" hAlign="Begin" width="7%">
+                        <Text id="_IDManualTriggerFlow" text="{i18n>TriggerPMOFlow}"/>
+                    </Column>
+                    <Column id="CancelWF" hAlign="Begin" width="7%">
+                        <Text id="_IDCancelWorkFlow" text="{i18n>CancelFlow}"/>
+                    </Column>
+                    <Column id="Template" hAlign="Begin" width="7%">
+                        <Text id="_IDTemplate" text="{i18n>Template}"/>
+                    </Column>         
+                    <Column id="ForecastDate" hAlign="Begin" width="10%">
+                        <Text id="_IDForecastDate" text="{i18n>TableForecastDateTitle}"/>
+                    </Column>
+                    <Column id="ProjectLeader" hAlign="Begin" visible="false">
+                        <Text id="_IDGenText7" text="{i18n>TableProjectLeaderTitle}"/>
+                    </Column>
+                    <Column id="Region" hAlign="Begin" visible="false">
+                        <Text id="_IDRegion" text="{i18n>TableRegionTitle}"/>
+                    </Column>
+                   
+                </columns>
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem1" type="{=${ItemListModel>Dossier}}" press="onSelectionChange">
+                        <cells>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier1" title="{ItemListModel>ItemName}"/>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier4" title="{ItemListModel>ItemId}"/>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier6" title="{ItemListModel>Category}"/>
+                            <c:MicroProcessFlow id="DPFlow" renderType="NoWrap">
+								<c:customData>
+									<core:CustomData key="DecisionStatus" value="{ItemListModel>DecisionInfo}" />
+								</c:customData>
+							</c:MicroProcessFlow>
+                            <Button id="TriggerButton" icon="sap-icon://open-command-field" visible="{=${ItemListModel>TriggerWf}}" enabled="{=${ItemListModel>ActiveWf}}" width="25%" press="onWorkFlowTrigger" tooltip="{i18n>TriggerFlow}"/>
+                            <Button id="ManualTriggerButton" icon="sap-icon://open-command-field" visible="{=${ItemListModel>TriggerManualWf}}" enabled="{=${ItemListModel>ActiveWf}}" width="25%" press="onManualWorkFlowTrigger" tooltip="{i18n>TriggerFlow}"/>
+                            <Button id="CancelTriggerButton" icon="sap-icon://decline" visible="{=${ItemListModel>TriggerManualWf} || ${ItemListModel>TriggerWf}}" enabled="{=!${ItemListModel>ActiveWf}}" width="10%" press="onCancelWorkflow" tooltip="{i18n>CancelFlow}"/>
+                            <Button id="TemplateDownload" icon="sap-icon://download" visible="{=${ItemListModel>TemplateUrl} === '' ? false : true}" width="5%" press="onTemplateDownload" tooltip="{i18n>Template}"/>    
+                            <ObjectIdentifier id="_IDGenObjectIdentifier8" title="{ path: 'ItemListModel>DecisionDate' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY'} }" />             
+                            <ObjectIdentifier id="_IDGenObjectIdentifier9" title="{ItemListModel>ProjectLeader}"/>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier10" title="{ItemListModel>Region}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

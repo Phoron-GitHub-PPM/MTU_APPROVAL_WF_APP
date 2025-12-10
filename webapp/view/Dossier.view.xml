@@ -1,0 +1,250 @@
+<mvc:View controllerName="yppmapprovalwf.controller.Dossier"
+	xmlns:u="sap.uxap"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.f.semantic"
+	xmlns:footerbar="sap.ushell.ui.footerbar"
+	xmlns:layout="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:t="sap.ui.table"
+	xmlns:rte="sap.ui.richtexteditor" height="100%">
+	<semantic:SemanticPage id="detailPage" showFooter="false" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+		<semantic:titleHeading>
+			<Title id="_IDGenTitle" text="{appView>/DossierTitle}" wrapping="true"/>
+		</semantic:titleHeading>
+		<semantic:headerContent>
+			<layout:HorizontalLayout id="_IDGenHorizontalLayout" allowWrapping="true">
+				<layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiMediumMarginEnd">
+					<ObjectIdentifier id="_IDGenObjectIdentifier" title="{appView>/QGTitle}" visible="true"/>
+					<ObjectAttribute id="_IDGenObjectAttribute1" title="{i18n>Region}" text="{appView>/Region}"/>
+					<ObjectAttribute id="_IDGenObjectAttribute2" title="{i18n>Application}" text="{appView>/Application}"/>
+					<ObjectAttribute id="_IDGenObjectAttribute3" title="{i18n>ProjectManager}" text="{appView>/ProjectManager}"/>
+					<ObjectAttribute id="_IDGenObjectAttribute4" text="{ path: 'appView>/ApprovalStartDate' , type: 'sap.ui.model.type.Date', formatOptions: {pattern:'dd.MM.YYYY'} }" title="{i18n>ApprovalStartDate}" />
+					<ObjectAttribute id="_IDGenObjectAttribute9" text="{ path: 'appView>/ApprovalEndDate' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY, HH:mm:ss'} }" title="{i18n>ApprovalEndDate}" />
+					<ObjectAttribute id="_IDGenObjectAttribute10" title="{i18n>TimetoApprove}" text="{appView>/Timer}" visible="{appView>/TimerVisible}"/>
+				</layout:VerticalLayout>
+
+				<layout:VerticalLayout id="_IDGenVerticalLayout1"  class="sapUiMediumMarginEnd">
+					<ObjectAttribute id="_IDGenObjectAttribute5" title="{i18n>QGateQuest}" text="{localModel>/HeaderQGateQuest}"/>
+					<ObjectAttribute id="_IDGenObjectAttribute6" title="{i18n>QGateApproval}" text="{localModel>/QGateAppr}"/>
+					<ObjectAttribute id="_IDGenObjectAttribute7" title="{i18n>QGateBoardAppr}" text="{localModel>/QGateBoardAppr}" visible="{= ${localModel>/BoardApproval} }"/>
+				<!--	<ObjectStatus text="In Stock" state="{/objectDescription/status}" />-->
+				</layout:VerticalLayout>
+			</layout:HorizontalLayout>
+		</semantic:headerContent>
+		<semantic:titleCustomTextActions>
+			<Button id="_IDGenButton" text="{i18n>tab.Project}" press="onProject" visible="false"/>
+		</semantic:titleCustomTextActions>
+		<semantic:content>
+			<IconTabBar id="iconTabBar" select="onSwitch" >
+				<items>
+					<IconTabFilter key="Questions" id="tabquestions" icon="sap-icon://question-mark" text="{i18n>tab.question}" tooltip="{i18n>tab.question}" visible="true">
+						<content>
+							<Table id="Questiontable" busyIndicatorDelay="{masterView>/delay}" busy="{masterView>/busy}" growingScrollToLoad="true" noDataText="{masterView>/noDataText}" updateFinished=".onUpdateFinished" width="auto" items="{ path: 'localModel>/QGateQuestionSet' }">
+								<columns>
+									<Column id="QCounter" hAlign="Begin" width="10%">
+										<Text id="QCounterText" text="{i18n>Counter}"/>
+									</Column>
+									<Column id="Question"  hAlign="Begin">
+										<Text id="Questiontext" text="{i18n>Question}"/>
+									</Column>
+									<Column id="Answer" demandPopin="true" hAlign="Begin" width="10%">
+										<Text id="AnswerText" text="{i18n>Answer}"/>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem id="Questions" type="Inactive" >
+										<customData>
+											<core:CustomData key="vc" value="{= ${localModel>VersionChange} ? 'true' : 'false' }" writeToDom="true"></core:CustomData>
+										</customData>
+										<cells>
+											<ObjectAttribute id="QCounter1" text="{localModel>Counter}" />
+											<ObjectAttribute id="Question1" text="{localModel>Question}"/>
+											<ObjectStatus id="Answer1" text="{localModel>Answer}" state="{= ${localModel>Answer} === 'Yes' ? 'Success' : 'Error'}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</content>
+					</IconTabFilter>
+					<IconTabFilter key="Approval" id="tabapproval" icon="sap-icon://employee-approvals" text="{i18n>tab.approval}" tooltip="{i18n>tab.approval}" visible="true">
+						<content>
+							<Table id="ApprovalTable" busyIndicatorDelay="{masterView>/delay}" busy="{masterView>/busy}" growingScrollToLoad="true" noDataText="{masterView>/noDataText}" updateFinished=".onUpdateFinished" width="auto" items="{ path: 'localModel>/ApproverListSet' }">
+								<columns>
+									<Column id="Counter" styleClass="cellBorderRight" width="8%">
+										<Text id="CounterText" text="{i18n>Counter}"/>
+									</Column>
+									<Column id="Function" styleClass="cellBorderRight" width="18%">
+										<Text id="FunctionText" text="{i18n>Function}"/>
+									</Column>
+									<Column id="Approver" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft cellBorderRight" width="20%">
+										<Text id="ApproverText" text="{i18n>Approver}"/>
+									</Column>
+									<Column id="Date" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft cellBorderRight" width="8%">
+										<Text id="DateText" text="{i18n>DecisionDate}"/>
+									</Column>
+									<Column id="DueDate" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft cellBorderRight" width="8%">
+										<Text id="DueDateText" text="{i18n>DueDate}"/>
+									</Column>
+									<Column id="Decision" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft" width="11%">
+										<Text id="DecisionText" text="{i18n>Decision}"/>
+									</Column>
+									<Column id="Reason" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft">
+										<!--<Text id="ReasonText" text="{i18n>RejectReason}"/>-->
+											<Text id="ReasonText" text="{i18n>Reason}"/>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem id="Approval" type="Inactive" >
+										<customData>
+											<core:CustomData key="vc" value="{= ${localModel>VersionChange} ? 'true' : 'false' }" writeToDom="true"></core:CustomData>
+										</customData>
+										<cells>
+											<ObjectAttribute id="Counter1" text="{localModel>Counter}"/>
+											<ObjectAttribute id="Function1" text="{localModel>Function}"/>
+											<ObjectAttribute id="Approver1" text="{localModel>Approver}"/>
+											<!--<ObjectAttribute id="Date1" text="{ path: 'localModel>Date' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY HH:mm:ss'} }"/>-->
+											<ObjectAttribute id="StartDate" text="{ path: 'localModel>Decisiondate' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY, HH:mm:ss'} }"/>
+											<ObjectAttribute id="DueDate1" text="{ path: 'localModel>Duedate' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY, HH:mm:ss'} }"/>
+											<ObjectStatus id="Decision1" text="{localModel>Decision}" state="{ path: 'localModel>Decision', formatter: '.formatter.decisionToState' }"/>
+											<!--<ObjectAttribute id="Reason1" text="{localModel>RejectReason}"/>-->
+											<TextArea id="Reason1" rows="3" value="{localModel>RejectReason}" enabled="false" width="100%"></TextArea>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</content>
+					</IconTabFilter>
+					<IconTabFilter key="Dsicussion" id="tabdiscussion" icon="sap-icon://discussion" text="{i18n>tab.discussion}" tooltip="{i18n>tab.discussion}" visible="true">
+					<content>
+					</content>
+					</IconTabFilter>
+					<IconTabFilter key="BApproval" id="tabBapproval" icon="sap-icon://collaborate" text="{i18n>tab.DecBapproval}" tooltip="{i18n>tab.approval}" visible="{= ${localModel>/BoardApproval} }">					
+						<content>
+							<Table id="BApprovalTable" busyIndicatorDelay="{masterView>/delay}" busy="{masterView>/busy}" growingScrollToLoad="true" noDataText="{masterView>/noDataText}" updateFinished=".onUpdateFinished" width="auto" items="{ path: 'localModel>/BoardApproverListSet' }">
+								<columns>
+									<Column id="BCounter" styleClass="cellBorderRight">
+										<Text id="BFunctBCounterTextionText" text="{i18n>Counter}"/>
+									</Column>
+									<Column id="BFunction" styleClass="cellBorderRight">
+										<Text id="BFunctionText" text="{i18n>Function}"/>
+									</Column>
+									<Column id="BApprover" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft cellBorderRight">
+										<Text id="BApproverText" text="{i18n>Approver}"/>
+									</Column>
+									<Column id="BDate" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft cellBorderRight">
+										<Text id="BDateText" text="{i18n>Date}"/>
+									</Column>
+									<Column id="BDecision" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft">
+										<Text id="BDecisionText" text="{i18n>Decision}"/>
+									</Column>
+									<Column id="BDReason" demandPopin="true" hAlign="Begin" styleClass="cellBorderLeft">
+										<Text id="BDReasonText" text="{i18n>Reason}"/>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem id="BApproval" type="Inactive" >
+										<customData>
+											<core:CustomData key="vc" value="{= ${localModel>VersionChange} ? 'true' : 'false' }" writeToDom="true"></core:CustomData>
+										</customData>
+										<cells>
+											<ObjectAttribute id="BCounter1" text="{localModel>Counter}"/>
+											<ObjectAttribute id="BFunction1" text="{localModel>Function}"/>
+											<ObjectAttribute id="BApprover1" text="{localModel>Approver}"/>
+											<ObjectAttribute id="BDate1" text="{ path: 'localModel>Date' , type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.YYYY'} }"/>		
+											<ObjectStatus id="BDecision1" text="{localModel>Decision}" state="{ path: 'localModel>Decision', formatter: '.formatter.decisionToState' }"/>
+											<!--- state="{= ${localModel>Decision}.indexOf('Approved') !== -1 ? 'Success' : ${localModel>Decision}.indexOf('Rejected') !== -1 ? 'Error' : 'None' }"/>-->
+											<!--<ObjectAttribute id="BDReason1" text="{localModel>RejectReason}"/>-->
+											<TextArea id="BDReason1" rows="3" value="{localModel>RejectReason}" enabled="false" width="100%"></TextArea>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</content>
+					</IconTabFilter>
+					<IconTabFilter key="Attachments" id="Attachments" icon="sap-icon://attachment" text="{i18n>tab.Attachments}" tooltip="{i18n>tab.Attachment}" visible="true">
+					<content>
+					<UploadCollection
+					id="UploadCollection"
+					mode="None"
+					uploadEnabled="false"
+					uploadButtonInvisible="true"
+					showSeparators="All">
+						<toolbar>
+						<OverflowToolbar>
+							<Breadcrumbs id="breadcrumbs" currentLocationText="{AttachmentModel>/currentLocationText}" links="{AttachmentModel>/history}">
+								<Link press="onBreadcrumbPress" text="{AttachmentModel>name}" />
+							</Breadcrumbs>
+							<ToolbarSpacer />
+							<UploadCollectionToolbarPlaceholder />
+						</OverflowToolbar>
+					</toolbar>
+   					 </UploadCollection>
+					  <!--<List items="{path: 'localModel>/groupedAttachments'}" headerText="{localModel>Type}">
+						<CustomListItem>
+							<VBox>
+							<Title text="{localModel>Type}" level="H2" />
+							<VBox items="{localModel>Versions}">
+								<Title text="{localModel>Version}" level="H3" />
+								<List items="{localModel>Files}" showSeparators="Inner">
+								<StandardListItem
+									title="{localModel>Name}"
+									description="{localModel>MimeType}"
+									info="{= Math.round(${localModel>Size} / 1024) + ' KB'}"
+									type="Active"
+									press=".onDownloadPress" />
+								</List>
+							</VBox>
+							</VBox>
+						</CustomListItem>
+						</List>-->
+						<!--<UploadCollection
+							id="UploadCollection"
+							items="{ path: 'localModel>/AttachmentsSet' }"
+							instantUpload="false"
+							uploadEnabled="true"
+							uploadUrl=""
+							change="onChange"
+							uploadComplete="onUploadComplete"
+							fileDeleted="onFileDeleted">
+
+
+							<items>
+							<UploadCollectionItem
+								documentId="{localModel>Objectid}"
+								fileName="{localModel>Name}"
+								mimeType="{localModel>MimeType}"
+								visibleEdit="true"
+								visibleDelete="false">
+								 <statuses>
+								<ObjectStatus
+									text="Download"
+									state="Information"
+									active="true"
+									press=".onDownloadFile" />
+								</statuses>
+							</UploadCollectionItem>
+							</items>
+
+						</UploadCollection>-->
+						</content>
+					</IconTabFilter>
+					<!---	<content >
+							<List id="discussionList" items="{localModel>/DiscussionSet}" visible="{= !!${localModel>/DiscussionSet} }">
+								<CustomListItem>
+									<VBox>
+										<FeedListItem sender="{localModel>Approver}" text="" showIcon="false" iconDensityAware="false" info="" timestamp=""/>
+										<FeedListItem sender="Question"  text="{localModel>Q1}" showIcon="true" iconDensityAware="false" info="" timestamp="" icon="sap-icon://question-mark" class="smallIcon" />
+										<FeedListItem sender="Answer" text="{localModel>A1}" showIcon="true" iconDensityAware="false" info="" timestamp="" icon="sap-icon://message-success" class="smallIcon"/>
+										<FeedListItem sender="Question" text="{localModel>Q2}" visible="{= !!${localModel>Q2} }" showIcon="true" icon="sap-icon://question-mark" class="smallIcon"/>
+										<FeedListItem sender="Answer" text="{localModel>A2}" visible="{= !!${localModel>A2} }" showIcon="true" icon="sap-icon://message-success" class="smallIcon"/>
+									</VBox>
+								</CustomListItem>
+							</List>
+						</content>-->
+				</items>
+			</IconTabBar>
+		</semantic:content>
+	</semantic:SemanticPage>
+</mvc:View>
